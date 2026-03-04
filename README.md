@@ -1,4 +1,4 @@
-# COMP70016 NLP Coursework — PCL Detection
+# COMP70016 NLP Coursework : PCL Detection
 **Leaderboard name:** pluie
 
 RoBERTa-base fine-tuned for patronizing and condescending language (PCL) detection on the SemEval 2022 Task 4 dataset.

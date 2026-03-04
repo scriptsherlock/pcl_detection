@@ -1,5 +1,5 @@
 # COMP70016 NLP Coursework — PCL Detection
-**Leaderboard name:** ph625
+**Leaderboard name:** pluie
 
 RoBERTa-base fine-tuned for patronizing and condescending language (PCL) detection on the SemEval 2022 Task 4 dataset.
 
@@ -18,20 +18,23 @@ RoBERTa-base fine-tuned for patronizing and condescending language (PCL) detecti
 
 ```
 .
-├── data/
-│   ├── dontpatronizeme_pcl.tsv               # raw dataset
-│   ├── train_semeval_parids-labels.csv        # official train split IDs
-│   └── dev_semeval_parids-labels.csv          # official dev split IDs
-│
+├── BestModel/
+|   ├── PCL_RobertaBase.ipynb                  # main training notebook
+│   ├── dev.txt                                # dev set predictions
+│   ├── test.txt                               # test set predictions
+│   ├── data/                                  # raw dataset
+│   |    ├── train_semeval_parids-labels.csv        # official train split IDs 
+|   |    ├── dev_semeval_parids-labels.csv          # official dev split IDs
+|   |    ├── dontpatronizeme_pcl.tsv                # full dataset proposed by PCL paper
+|   |    └── task4_test.tsv                         # test data for model to predict on    
+│   └── plots/                                  # figures and data analysis
+|        ├── confusion_matrix.png                   # confusion matrix generated from model evaluation
+|        ├── errors_by_community.png                # bar chart showing community-wise False Positives and negatives
+|        ├── precision_recall_curve.png             # PR curve for custom metrics
+|        ├── false_negatives.csv                    # List of all false negatives for error analysis
+|        └── false_positives.csv                    # List of all false positives for error analysis
 ├── baseline/
 │   └── Reconstruct_and_RoBERTa_baseline_train_dev_dataset.ipynb
-│
-├── PCL_RobertaBase.ipynb                      # main training notebook
-│
-├── predictions/
-│   ├── dev.txt                                # dev set predictions
-│   └── test.txt                               # test set predictions (submission)
-│
 └── README.md
 ```
 
@@ -84,7 +87,7 @@ drive.mount('/content/drive')
 
 ## Prediction Format
 
-Each line in `dev.txt` and `test.txt` contains a single integer (0 or 1) corresponding to the paragraph ID order in the official split CSV files.
+Each line in `dev.txt` and `test.txt` contains a single integer (0 or 1) corresponding to the paragraph ID order in the official CSV files.
 
 ```
 0
